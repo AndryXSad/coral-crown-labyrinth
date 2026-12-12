@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coral Crown Labyrinth — a timed pearl maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="masthead">
+    <div id="crest" aria-hidden="true">♛</div>
+    <div>
+      <h1>CORAL CROWN <span>LABYRINTH</span></h1>
+      <p>Chart the drowned reef, gather the crown pearls, and slip out through the golden gate — before the tide clock runs dry.</p>
+    </div>
+    <div id="depthBadge">DEPTH <strong id="depthNow">1 / 8</strong></div>
+  </header>
+
+  <section id="stage">
+    <div id="boardWrap">
+      <canvas id="board" width="760" height="620"></canvas>
+      <div id="overlay"></div>
+    </div>
+
+    <aside id="rail">
+      <div class="panel" id="clockPanel">
+        <h2>TIDE CLOCK</h2>
+        <div id="clock">01:30.0</div>
+        <div id="tideBar"><div id="tideFill"></div></div>
+        <div class="statGrid">
+          <div><label>STEPS</label><strong id="statSteps">0</strong></div>
+          <div><label>SCORE</label><strong id="statScore">0</strong></div>
+          <div><label>PEARLS</label><strong id="statPearls">0 / 3</strong></div>
+          <div><label>CHARTED</label><strong id="statChart">0%</strong></div>
+        </div>
+      </div>
+
+      <div class="panel" id="mapPanel">
+        <h2>REEF CHART <span>fills as you swim</span></h2>
+        <canvas id="minimap" width="216" height="216"></canvas>
+        <div id="legend">
+          <span><i class="dot you"></i>you</span>
+          <span><i class="dot pearl"></i>pearl</span>
+          <span><i class="dot gate"></i>golden gate</span>
+          <span><i class="dot jelly"></i>jellyfish</span>
+        </div>
+      </div>
+
+      <div class="panel" id="questPanel">
+        <h2>THE RUN</h2>
+        <ol id="questList">
+          <li id="qPearls">Gather every crown pearl</li>
+          <li id="qGate">The golden gate unseals</li>
+          <li id="qExit">Escape before the tide clock ends</li>
+        </ol>
+        <p id="message">Arrow keys / WASD to swim. Click a corridor and you will chart a course there.</p>
+      </div>
+
+      <div id="buttons">
+        <button id="btnStart">▶ Start run</button>
+        <button id="btnHint">Compass hint · H</button>
+        <button id="btnPause">Pause · P</button>
+        <button id="btnRestart">New maze · R</button>
+        <button id="btnSound">Sound · M</button>
+      </div>
+      <p id="keys">Shift = dash · currents (➤) push you · jellyfish sting costs 6 seconds and sends you back to your last pearl</p>
+    </aside>
+  </section>
+  <footer>Eight depths, each wider, darker and faster. Wrong turns cost tide; a clean chart earns stars.</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
